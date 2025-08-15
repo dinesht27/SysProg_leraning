@@ -1,0 +1,11 @@
+module(
+    name = "cpp_rust_playground"
+)
+
+bazel_dep(name = "rules_rust", version = "0.63.0")
+
+# Register a Rust toolchain via the rules_rust module extension.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(edition = "2021")
+use_repo(rust, "rust_toolchains")
+register_toolchains("@rust_toolchains//:all")

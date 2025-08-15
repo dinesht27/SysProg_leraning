@@ -1,0 +1,11 @@
+cc_binary(
+    name = "hello-world-cpp", 
+    srcs = ["main.cpp"], 
+)
+
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+rust_binary(
+    name = "hello-world-rs",
+    srcs = ["main.rs"],
+)
